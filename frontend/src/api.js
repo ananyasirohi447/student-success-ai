@@ -1,6 +1,5 @@
 
-
-const API_BASE_URL = 'http://127.0.0.1:8000';
+const API_BASE_URL = 'https://student-success-ai-mmpo.onrender.com';
 
 // Fetch all students
 export async function getStudents() {
@@ -30,13 +29,12 @@ export async function createStudent(studentData) {
 
   return response.json();
 }
+
 // Delete a student
 export async function deleteStudent(studentId) {
   const response = await fetch(
     `${API_BASE_URL}/api/students/${studentId}`,
-    {
-      method: 'DELETE',
-    }
+    { method: 'DELETE' }
   );
 
   if (!response.ok) {
@@ -46,6 +44,7 @@ export async function deleteStudent(studentId) {
 
   return response.json();
 }
+
 // Update a student
 export async function updateStudent(studentId, studentData) {
   const response = await fetch(
@@ -66,18 +65,16 @@ export async function updateStudent(studentId, studentData) {
 
   return response.json();
 }
+
 // Predict student academic risk
 export async function predictRisk(studentData) {
-  const response = await fetch(
-    `${API_BASE_URL}/api/predict-risk`,
-    {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(studentData),
-    }
-  );
+  const response = await fetch(`${API_BASE_URL}/api/predict-risk`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(studentData),
+  });
 
   if (!response.ok) {
     const error = await response.json();
@@ -89,21 +86,18 @@ export async function predictRisk(studentData) {
 
 // Get AI explainability results
 export async function explainRisk(studentData) {
-  const response = await fetch(
-    `${API_BASE_URL}/api/explain-risk`,
-    {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(studentData),
-    }
-  )
+  const response = await fetch(`${API_BASE_URL}/api/explain-risk`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(studentData),
+  });
 
   if (!response.ok) {
-    const error = await response.json()
-    throw new Error(error.detail || 'Explainability request failed')
+    const error = await response.json();
+    throw new Error(error.detail || 'Explainability request failed');
   }
 
-  return response.json()
+  return response.json();
 }
